@@ -123,7 +123,10 @@ def adapters():
         "homeassistant.components.humidifier": {
             "HumidifierEntity": EntityAdapter,
             "HumidifierDeviceClass": SimpleNamespace(HUMIDIFIER="humidifier"),
-            "HumidifierAction": SimpleNamespace(HUMIDIFYING="humidifying", IDLE="idle", OFF="off"),
+            "HumidifierAction": StrEnum(
+                "HumidifierAction",
+                {name: name.lower() for name in ("HUMIDIFYING", "IDLE", "OFF")},
+            ),
         },
         "homeassistant.const": {
             "PERCENTAGE": "%",

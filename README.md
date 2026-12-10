@@ -23,6 +23,8 @@ Custom integration built by reverse engineering the user-supplied Jetson Home An
 
 **Status (0.9.2):** 159 protocol/model/polling/migration/telemetry tests pass, using a local HTTP mock server and in-memory registry adapters. Authorized live reads established populated inventory, zone and heat-pump status, full air-quality access, and the current energy route on November 3–4, 2026. A calendar-day energy reset was observed across local midnight. On November 13, a commissioned humidifier advertised active humidification and a 20–50% target range in 5-point increments. Earlier auth/empty-account responses matched recovered schemas. HA entity loading, consolidation, Recorder/Energy statistics, and physical controls still need runtime checks. See [validation scope](docs/VALIDATION.md).
 
+The next release, **0.9.3**, adds Marketplace metadata and submission checks; see the [catalog submission checklist](docs/MARKETPLACE_SUBMISSION.md).
+
 Version 0.9.2 adds **Defrosting** to the existing heating/cooling activity sensor when an associated indoor heat pump explicitly reports `operation.defrosting: true`. It takes priority over Heating or Off during the cycle, returns to normal when the flag clears, and uses existing polls. The thermostat operating mode and climate activity are unchanged.
 
 Version 0.9.1 places **Circulation per hour** (0–60 minutes) in Controls. Fan speed remains available on the thermostat card; selected speed history and actual speed remain separate sensors. Changing circulation minutes does not enable circulation mode or alter fan speed.
@@ -41,11 +43,13 @@ Version 0.3.0 separates routine readings from configuration discovery. Discovery
 
 Version 0.2.1 bundles Jetson's official app icon and website wordmark, with normal/high-resolution images and a dark-theme wordmark. Home Assistant loads these from the integration's `brand` folder. When updating an existing install, copy the complete `jetson_home` folder, restart Home Assistant, and refresh the browser. See [image sources](custom_components/jetson_home/brand/README.md).
 
-## Install with HACS
+<!-- ha-marketplace:exclude-start -->
+## Install from the Marketplace or HACS
 
-The integration targets **Home Assistant 2026.10 or later**. In HACS, open the three-dot menu and choose **Custom repositories**. Add `https://github.com/grahamsz/jetson-home-assistant` with type **Integration**, then download **Jetson Home** and restart Home Assistant. New GitHub releases can be installed through HACS. See [HACS's custom-repository instructions](https://hacs.dev/docs/faq/custom_repositories/).
+The integration targets **Home Assistant 2026.10 or later**. [Open Jetson Home in your Home Assistant Marketplace or HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=grahamsz&repository=jetson-home-assistant&category=integration), add it as a custom **Integration** repository when prompted, then install **Jetson Home**. On Home Assistant 2026.11 or later, use **Settings → Marketplace**. On older versions, use HACS. Restart Home Assistant if prompted. After the repository enters the catalog, it can also be found by searching for Jetson Home.
 
 For a manual install, copy `custom_components/jetson_home` into your Home Assistant configuration directory, producing `/config/custom_components/jetson_home/manifest.json`, then restart Home Assistant. The full project ZIP includes documentation and tests; the integration folder is the part installed in HA.
+<!-- ha-marketplace:exclude-end -->
 
 ## Connect and test your account
 
