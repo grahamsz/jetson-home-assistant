@@ -5,7 +5,7 @@ The Home Assistant Marketplace and HACS use the same catalog in `hacs/default`. 
 ## Release checklist
 
 1. Push the prepared changes to `grahamsz/jetson-home-assistant`. Confirm the **HACS validation**, **Hassfest validation**, and **Tests** GitHub Actions pass on the default branch. The HACS action must run without ignored checks.
-2. Confirm the new manifest version is `0.9.3`. Publish a full GitHub release tagged `v0.9.3` from that commit; a tag alone does not satisfy the catalog requirements. Include a summary of the Marketplace packaging and metadata changes in the release notes.
+2. Confirm the version in `custom_components/jetson_home/manifest.json`. Publish a full GitHub release from that commit with a matching tag, such as `v0.9.4` for version `0.9.4`. Include a summary of the changes in the release notes.
 3. Fork `hacs/default` from its `master` branch. Add `"grahamsz/jetson-home-assistant"` in alphabetical order in the `integration` JSON list.
 4. Open a pull request to `hacs/default` from the repository owner's personal GitHub account. Complete its current template and link the release plus successful HACS and hassfest runs. The owner or a major contributor must submit it.
 

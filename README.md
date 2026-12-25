@@ -23,7 +23,9 @@ Custom integration built by reverse engineering the user-supplied Jetson Home An
 
 **Status (0.9.2):** 159 protocol/model/polling/migration/telemetry tests pass, using a local HTTP mock server and in-memory registry adapters. Authorized live reads established populated inventory, zone and heat-pump status, full air-quality access, and the current energy route on November 3–4, 2026. A calendar-day energy reset was observed across local midnight. On November 13, a commissioned humidifier advertised active humidification and a 20–50% target range in 5-point increments. Earlier auth/empty-account responses matched recovered schemas. HA entity loading, consolidation, Recorder/Energy statistics, and physical controls still need runtime checks. See [validation scope](docs/VALIDATION.md).
 
-The next release, **0.9.3**, adds Marketplace metadata and submission checks; see the [catalog submission checklist](docs/MARKETPLACE_SUBMISSION.md).
+Version 0.9.4 moves the [brand attribution](docs/brand.md) into the documentation so the integration's brand folder contains only the images Home Assistant uses.
+
+Version 0.9.3 adds Marketplace metadata and submission checks. See the [catalog submission checklist](docs/MARKETPLACE_SUBMISSION.md).
 
 Version 0.9.2 adds **Defrosting** to the existing heating/cooling activity sensor when an associated indoor heat pump explicitly reports `operation.defrosting: true`. It takes priority over Heating or Off during the cycle, returns to normal when the flag clears, and uses existing polls. The thermostat operating mode and climate activity are unchanged.
 
@@ -41,7 +43,7 @@ Version 0.4.0 consolidates the earlier hub/equipment/zone rows under the existin
 
 Version 0.3.0 separates routine readings from configuration discovery. Discovery runs at startup/reload and through **Refresh configuration** in Jetson Home's options menu. See [polling and manual discovery](docs/POLLING.md).
 
-Version 0.2.1 bundles Jetson's official app icon and website wordmark, with normal/high-resolution images and a dark-theme wordmark. Home Assistant loads these from the integration's `brand` folder. When updating an existing install, copy the complete `jetson_home` folder, restart Home Assistant, and refresh the browser. See [image sources](custom_components/jetson_home/brand/README.md).
+Version 0.2.1 bundles Jetson's official app icon and website wordmark, with normal/high-resolution images and a dark-theme wordmark. Home Assistant loads these from the integration's `brand` folder. When updating an existing install, copy the complete `jetson_home` folder, restart Home Assistant, and refresh the browser. See [image sources](docs/brand.md).
 
 <!-- ha-marketplace:exclude-start -->
 ## Install from the Marketplace or HACS
@@ -117,4 +119,4 @@ The source folder and ZIP include the integration, tests, documentation, and the
 
 ## License and attribution
 
-The integration source is distributed under the repository's [GNU Affero General Public License v3.0](LICENSE). Jetson's brand images remain Jetson Home's artwork and trademarks; see [brand attribution](custom_components/jetson_home/brand/README.md). This is an unofficial integration.
+The integration source is distributed under the repository's [GNU Affero General Public License v3.0](LICENSE). Jetson's brand images remain Jetson Home's artwork and trademarks; see [brand attribution](docs/brand.md). This is an unofficial integration.
